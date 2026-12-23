@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import logo from './assets/dolan.png'
 import { esDemo, supabase } from './supabase'
-import type { Bitacora, DatosBitacora, Listas, Perfil } from './tipos'
+import { MARCA_EJEMPLO, type Bitacora, type DatosBitacora, type Listas, type Perfil } from './tipos'
 import { PERIODOS, useBitacoras } from './datos'
 import Acceso from './Acceso'
 import Panel from './Panel'
@@ -82,11 +82,22 @@ function Plataforma({ perfil, listas, cargarListas }: { perfil: Perfil; listas: 
   const [abierta, setAbierta] = useState<Abierta | null>(null)
   const [zona, setZona] = useState('')
   const { filas, previas, abiertas, error, recargar } = useBitacoras(rango)
+  const hayEjemplos = [...abiertas, ...(filas ?? [])].some((b) => b.crq === MARCA_EJEMPLO)
+
+  async function quitarEjemplos() {
+    if (!confirm('¿Quitar todas las bitácoras de ejemplo? Las reales no se tocan. No se puede deshacer.')) return
+    const { error } = await supabase.from('bitacoras').delete().eq('crq', MARCA_EJEMPLO)
+    if (error) return alert(`No se pudieron quitar: ${error.message}`)
+    await supabase.from('catalogo').update({ activo: false }).eq('tipo', 'coordinador').eq('nombre', 'COORDINADOR DE EJEMPLO')
+    await Promise.all([recargar(), cargarListas()])
+  }
   const abrir = (bitacora: Bitacora | null, plantilla?: Partial<DatosBitacora>) => setAbierta({ clave: Date.now(), bitacora, plantilla })
 
   return (
     <div className="app">
       {esDemo && <div className="aviso-demo">Demostración con datos ficticios. Los cambios no se guardan. <button className="enlace" onClick={salir}>Salir de la demostración</button></div>}
+      {hayEjemplos && <div className="aviso-demo">Incluye bitácoras de ejemplo con datos ficticios (CRQ: {MARCA_EJEMPLO}).{' '}
+        {perfil.rol === 'admin' && <button className="enlace" onClick={quitarEjemplos}>Quitar los ejemplos</button>}</div>}
       <aside>
         <img src={logo} alt="Dolan" className="logo" />
         <nav>{MENU.filter((m) => !m.admin || perfil.rol === 'admin').map((m) =>

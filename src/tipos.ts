@@ -25,6 +25,9 @@ export interface Perfil {
   rol: 'admin' | 'coordinador' | 'tecnico'; activo: boolean; tecnico_id: string | null
 }
 
+/** Los registros de ejemplo llevan esta marca en el CRQ y se pueden borrar todos juntos. */
+export const MARCA_EJEMPLO = 'EJEMPLO'
+
 export const ESTADOS = ['ASIGNADO', 'EN CAMINO', 'EN SITIO', 'FINALIZADO'] as const
 
 /** Campos que se editan en el formulario. */
