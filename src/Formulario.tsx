@@ -148,7 +148,7 @@ export default function Formulario({ inicial, plantilla, perfil, listas, recarga
         </fieldset>
 
         <fieldset disabled={!editable}><legend>Tiempos</legend>
-          <div className="rejilla">
+          <div className="rejilla horas">
             {HORAS.map(([k, t]) => (
               <div key={k}><label>{t}{k === 'hora_asignada' && ' *'}
                 <input type="datetime-local" required={k === 'hora_asignada'} disabled={k === 'hora_base' && d.base_no_aplica}
@@ -175,7 +175,7 @@ export default function Formulario({ inicial, plantilla, perfil, listas, recarga
           {error && <p className="error" role="alert">{error}</p>}
           {aviso && <p className="exito" role="status">{aviso}</p>}
           {!editable && <p className="nota">Solo lectura: esta bitácora está asignada a otros técnicos.</p>}
-          <div className="fila">
+          <div className="fila botones">
             {editable && <button className="primario" disabled={ocupado}>{ocupado ? 'Guardando…' : 'Guardar'}</button>}
             {guardada && !(editable && hayCambios) && <>
               <button type="button" onClick={copiar}>Copiar reporte</button>

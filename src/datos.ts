@@ -1,7 +1,13 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { supabase } from './supabase'
 import type { Bitacora } from './tipos'
 import { aLocal } from './util'
+
+const MOVIL = matchMedia('(max-width: 760px)')
+/** Mismo corte que la hoja de estilos. */
+export const useMovil = () => useSyncExternalStore(
+  (avisar) => { MOVIL.addEventListener('change', avisar); return () => MOVIL.removeEventListener('change', avisar) },
+  () => MOVIL.matches)
 
 export interface Rango { desde: string; hasta: string }
 

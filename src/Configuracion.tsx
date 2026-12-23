@@ -61,7 +61,7 @@ function Lista({ tipo, listas, recargar }: Props & { tipo: TipoLista }) {
         {editando && <button type="button" onClick={() => setEditando(null)}>Cancelar</button>}
       </form>
       {error && <p className="error" role="alert">{error}</p>}
-      <div className="tabla"><table>
+      <div className="tabla"><table className="renglones">
         <thead><tr><th>Nombre</th>{codigo && <th>{codigo.t}</th>}<th></th></tr></thead>
         <tbody>{listas.opciones.filter((o) => o.tipo === tipo).map((o) => (
           <tr key={o.id} className={o.activo ? '' : 'inactivo'}>
@@ -104,16 +104,16 @@ function Brigadas({ listas, recargar }: Props) {
         <button className="primario">Agregar</button>
       </form>
       {error && <p className="error" role="alert">{error}</p>}
-      <div className="tabla"><table>
+      <div className="tabla"><table className="apilada">
         <thead><tr><th>Brigada</th>{CAMPOS.map(([c, t]) => <th key={c}>{t}</th>)}<th></th></tr></thead>
         <tbody>{listas.brigadas.map((b) => (
           <tr key={b.id} className={b.activo ? '' : 'inactivo'}>
-            <td><input aria-label="Nombre de la brigada" defaultValue={b.nombre} onBlur={(e) => {
+            <td className="principal"><input aria-label="Nombre de la brigada" defaultValue={b.nombre} onBlur={(e) => {
               const n = mayus(e.target.value)
               if (n && n !== b.nombre) cambiar(b.id, { nombre: n }); else e.target.value = b.nombre
             }} /></td>
             {CAMPOS.map(([c, t, tipo]) => (
-              <td key={c}><select aria-label={`${t} de ${b.nombre}`} value={b[c] ?? ''}
+              <td key={c} data-t={t}><select aria-label={`${t} de ${b.nombre}`} value={b[c] ?? ''}
                 onChange={(e) => cambiar(b.id, { [c]: e.target.value || null })}>
                 <option value="">—</option>
                 {listas.opciones.filter((o) => o.tipo === tipo && (o.activo || o.id === b[c])).map((o) => <option key={o.id} value={o.id}>{o.nombre}</option>)}

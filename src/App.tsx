@@ -91,6 +91,7 @@ function Plataforma({ perfil, listas, cargarListas }: { perfil: Perfil; listas: 
         <img src={logo} alt="Dolan" className="logo" />
         <nav>{MENU.filter((m) => !m.admin || perfil.rol === 'admin').map((m) =>
           <button key={m.vista} aria-current={vista === m.vista ? 'page' : undefined} onClick={() => setVista(m.vista)}>{m.icono}<span>{m.texto}</span></button>)}
+          <button className="nueva" onClick={() => abrir(null)}>{icono(<path d="M12 5v14M5 12h14" />)}<span>Nueva</span></button>
         </nav>
         <div className="quien"><div><b>{perfil.nombre || perfil.email}</b><small>{ROLES[perfil.rol]}</small></div>{!esDemo && <button onClick={salir}>Salir</button>}</div>
       </aside>
