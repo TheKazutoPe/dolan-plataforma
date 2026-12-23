@@ -78,12 +78,12 @@ input:disabled, select:disabled, textarea:disabled { background: var(--suave); }
 .tarjeta { background: #fff; border-radius: 3px; padding: 28px; display: grid; gap: 14px; } .tarjeta .logo { width: 220px; }
 
 /* Acceso */
-.acceso { background: #fff; min-height: 100dvh; display: grid; grid-template-columns: 1fr minmax(380px, 520px); }
-.acceso form { display: grid; gap: 14px; align-content: center; padding: 40px 56px; }
+.acceso { background: #fff; min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) clamp(400px, 34vw, 640px); }
+.acceso form { display: grid; gap: 14px; align-content: center; width: 100%; max-width: 480px; margin: 0 auto; padding: 40px; }
 .acceso .logo { width: 230px; margin-bottom: 18px; }
 .acceso .enlace { justify-self: start; } .acceso a { color: var(--azul); }
-.senal { background: linear-gradient(90deg, #1f2f6b, #1c6cad 55%, #45b8ea); overflow: hidden; }
-.senal svg { width: 100%; height: 100%; display: block; }
+.senal { position: relative; background: linear-gradient(90deg, #1f2f6b, #1c6cad 55%, #45b8ea); overflow: hidden; }
+.senal svg { position: absolute; inset: 0; width: 100%; height: 100%; }  /* absoluto: que no estire la página */
 .senal circle { fill: none; stroke: #fff; stroke-width: 2.6; }
 
 /* Tablas: cuadrícula completa y compacta, como la hoja que ya usan */
